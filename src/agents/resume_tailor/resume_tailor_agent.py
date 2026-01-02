@@ -9,10 +9,11 @@ from src.model import gemini
 from src.tools.file_handling.pdf_tools import read_file
 from src.agents.job_analyzer.job_analyzer_agent import analyze_job_description
 from .system_prompt import system_prompt
+from langgraph.graph import MessagesState
 
 load_dotenv()
 
-class AgentState(TypedDict):
+class AgentState(MessagesState):
     jd_source: str      # URL or Text provided by user
     resume_path: str    # Path to resume PDF
     

@@ -5,7 +5,7 @@ from langgraph.prebuilt import create_react_agent
 from dotenv import load_dotenv
 
 from src.model import gemini
-from src.tools.web_scraping import search_job_description
+from src.tools.web_scraping import tavily_tools
 from .system_prompt import system_prompt
 
 # Load environment variables
@@ -16,7 +16,7 @@ def create_job_analyzer_agent():
     llm = gemini()
     
     # Give it the power to search/extract if needed
-    tools = [search_job_description]
+    tools = tavily_tools
     
     # Create ReAct agent
     agent = create_react_agent(
