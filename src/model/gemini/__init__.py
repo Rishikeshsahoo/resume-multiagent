@@ -1,3 +1,4 @@
 from .gemini import gemini
 
-gemini = gemini()
+
+# gemini = gemini()  # Removed to prevent early instantiation

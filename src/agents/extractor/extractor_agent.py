@@ -6,7 +6,7 @@ from src.model import model
 
 def planner_agent():
     agent = create_agent(
-        model=model,
+        model=model(), # Instantiate the model function
         tools=pdf_tools,
         system_prompt=system_prompt,
     )   
